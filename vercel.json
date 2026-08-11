@@ -6,12 +6,16 @@
     },
     "routes": [
         {
-            "src": "/upload/(.*)",
-            "dest": "/public/upload/$1"
+            "src": "/uploads/(.*)",
+            "dest": "/public/uploads/$1"
         },
         {
-            "src": "/assets/(.*)",
-            "dest": "/public/assets/$1"
+            "src": "/adminlte/(.*)",
+            "dest": "/public/adminlte/$1"
+        },
+        {
+            "src": "/(.*\\.(jpg|jpeg|png|gif|svg|webp|ico|css|js|woff|woff2|ttf))",
+            "dest": "/public/$1"
         },
         {
             "src": "/vendors/(.*)",
