@@ -20,15 +20,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Blade::if('canAccess', function ($permissionSlug) {
-            $user = auth()->user();
-            if (! $user) return false;
-            // dukung multiple permission dipisah |
-            $need = explode('|', $permissionSlug);
-            foreach ($need as $p) {
-                if ($user->hasPermission(trim($p))) return true;
-            }
-            return false;
-        });
+        // Blade::if('canAccess', function ($permissionSlug) {
+        //     $user = auth()->user();
+        //     if (! $user) return false;
+        //     // dukung multiple permission dipisah |
+        //     $need = explode('|', $permissionSlug);
+        //     foreach ($need as $p) {
+        //         if ($user->hasPermission(trim($p))) return true;
+        //     }
+        //     return false;
+        // });
+        if ($this -> app ->environment('production')){
+            \URL:: forceScheme('https');
+        }
     }
 }
